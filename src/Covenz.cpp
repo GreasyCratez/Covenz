@@ -12,6 +12,7 @@
 //
 // SPDX-License-Identifier: MIT
 #include "mpc_plugin.h"
+#include "gc_levels.h"
 #include "gc_preset_report.h"
 #include "cv_engine.h"
 #include "cv_programs.h"
@@ -37,7 +38,7 @@ public:
             else addParam(mpc::boolParam(d.id, d.name, d.def >= .5f));
         }
         for (int k = 0; k < kNumPrograms; ++k)
-            addProgram(kProgramNames[k], std::vector<float>(kPrograms[k], kPrograms[k] + kNumParams));
+            addProgram(kProgramNames[k], gclev::level(kProgramNames[k], std::vector<float>(kPrograms[k], kPrograms[k] + kNumParams)));
     }
 
     void prepare(double sampleRate, int) override
@@ -122,7 +123,7 @@ private:
         i.name = "Covenz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('C', 'o', 'v', 'z');
-        i.version = 1000;
+        i.version = 1010;
         i.isInstrument = true;
         i.numInputs = 0;
         i.numOutputs = 2;

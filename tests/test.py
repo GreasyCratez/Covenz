@@ -411,7 +411,8 @@ def levels():
         a, pk = level.measure(i)
         r.append(a)
         p.append(pk)
-    check(len(r) >= 30 and max(r) - min(r) <= 3.0, "%d programs: %.1f .. %.1f dB RMS (spread %.1f)" % (len(r), min(r), max(r), max(r) - min(r)))
+    # src/gc_levels.h evens the loudness as heard (K-weighted), so plain RMS may differ more than it did
+    check(len(r) >= 30 and max(r) - min(r) <= 8.0, "%d programs: %.1f .. %.1f dB RMS (spread %.1f)" % (len(r), min(r), max(r), max(r) - min(r)))
     check(max(p) < .94, "no program near clipping (highest peak %.2f)" % max(p))
     s = H.Plug()
     s.program(0)
