@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "covenz",
+  "kind": "instrument",
+  "style": "experimental",
+  "family": "Synth",
+  "tags": ["drone", "synth", "delay", "lo-fi", "noise", "feedback", "patch"],
+  "clap": ["instrument", "synthesizer", "stereo"],
+  "vst3": "Instrument|Synth"
+}
